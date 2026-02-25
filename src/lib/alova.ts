@@ -1,24 +1,22 @@
-import { createAlova } from 'alova'
-import GlobalFetch from 'alova/GlobalFetch'
-import ReactHook from 'alova/react'
+import { createAlova } from "alova";
+import adapterFetch from "alova/fetch";
 
 export const api = createAlova({
-  baseURL: 'https://loteriascaixa-api.herokuapp.com/api/',
-  statesHook: ReactHook,
-  requestAdapter: GlobalFetch(),
+  baseURL: "https://loteriascaixa-api.herokuapp.com/api/",
+  requestAdapter: adapterFetch(),
 
   // Add `/latest` to the end of the URL
   beforeRequest: (method) => {
-    method.url += '/latest'
+    method.url += "/latest";
   },
 
   // Do some logic on request response
-  responded: async (response) => {
+  responded: async (response: any) => {
     if (!response.ok) {
-      console.error(response.statusText)
-      throw new Error(response.statusText)
+      console.error(response.statusText);
+      throw new Error(response.statusText);
     }
 
-    return await response.json()
+    return await response.json();
   },
-})
+});
