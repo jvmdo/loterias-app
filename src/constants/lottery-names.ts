@@ -1,10 +1,10 @@
 /* eslint-disable no-unused-vars */
 
 export enum LotteryName {
-  MegaSena = 'mega-sena',
+  MegaSena = 'megasena',
   Quina = 'quina',
   Lotofacil = 'lotofacil',
   Lotomania = 'lotomania',
   Timemania = 'timemania',
-  DiaDeSorte = 'dia-de-sorte',
+  DiaDeSorte = 'diadesorte',
 }
