@@ -15,9 +15,7 @@ import { NavLink } from 'react-router-dom'
 import { LotteryName } from '../../types'
 
 export function LotteryNavigator() {
-  const currentLocation = window.location.pathname
-    .replace('/', '')
-    .replace(/-/g, ' ')
+  const currentLocation = window.location.pathname.split('/')[2]
 
   return (
     <NavigationMenuRoot delayDuration={9999} skipDelayDuration={-1}>

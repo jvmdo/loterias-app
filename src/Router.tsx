@@ -13,15 +13,18 @@ const lotteryRoutes = Object.values(LotteryName).map((lottery) => ({
   loader: () => lotteryLoader(lottery),
 }))
 
-export const router = createBrowserRouter([
-  {
-    path: '*',
-    element: <NotFound />,
-  },
-  {
-    path: '/',
-    element: <Home />,
-    loader: () => redirect(`/${LotteryName.MegaSena}`),
-  },
-  ...lotteryRoutes,
-])
+export const router = createBrowserRouter(
+  [
+    {
+      path: '*',
+      element: <NotFound />,
+    },
+    {
+      path: '/',
+      element: <Home />,
+      loader: () => redirect(`/${LotteryName.MegaSena}`),
+    },
+    ...lotteryRoutes,
+  ],
+  { basename: 'loterias-app' },
+)
