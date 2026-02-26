@@ -1,6 +1,5 @@
-import { LotteryName } from "../constants/lottery-names";
-import { api } from "../lib/alova";
-import { LotteryData } from "../types";
+import { api } from '../lib/alova'
+import { LotteryData, LotteryName } from '../types'
 
 export async function lotteryLoader(
   lottery: LotteryName,
@@ -10,9 +9,12 @@ export async function lotteryLoader(
       lottery: rawData.loteria as LotteryName,
       draw: rawData.concurso as number,
       date: rawData.data as string,
-      numbers: rawData.dezenas as number[],
+      numbers: (rawData.dezenas as number[]).map((ten) => ({
+        id: crypto.randomUUID(),
+        ten,
+      })),
     }),
-  });
+  })
 
-  return await request.send();
+  return await request.send()
 }

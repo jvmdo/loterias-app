@@ -1,10 +1,10 @@
 import { createBrowserRouter, redirect } from 'react-router-dom'
-import { Home } from './pages/Home'
 import { Error } from './pages/Error'
+import { Home } from './pages/Home'
 import { Lottery } from './pages/Lottery'
-import { LotteryName } from './constants/lottery-names'
-import { lotteryLoader } from './services/loaders'
 import { NotFound } from './pages/NotFound'
+import { lotteryLoader } from './services/loaders'
+import { LotteryName } from './types'
 
 const lotteryRoutes = Object.values(LotteryName).map((lottery) => ({
   path: lottery,

@@ -9,9 +9,10 @@ import {
   NavigationMenuViewport,
   ViewportPosition,
 } from './styles'
-import { LotteryName } from '../../constants/lottery-names'
+
+import { CaretDownIcon, CaretLeftIcon } from '@phosphor-icons/react'
 import { NavLink } from 'react-router-dom'
-import { CaretDown, CaretLeft } from '@phosphor-icons/react'
+import { LotteryName } from '../../types'
 
 export function LotteryNavigator() {
   const currentLocation = window.location.pathname
@@ -24,7 +25,7 @@ export function LotteryNavigator() {
         <NavigationMenuDropDown>
           <NavigationMenuTrigger>
             {currentLocation}
-            <CaretDown aria-hidden weight="fill" size={16} />
+            <CaretDownIcon aria-hidden weight="fill" size={16} />
           </NavigationMenuTrigger>
 
           <NavigationMenuContent>
@@ -34,7 +35,7 @@ export function LotteryNavigator() {
                   <NavigationMenuLink asChild>
                     <NavLink to={`/${lottery}`}>
                       {lottery.replace(/-/g, ' ')}
-                      <CaretLeft weight="fill" size={16} />
+                      <CaretLeftIcon weight="fill" size={16} />
                     </NavLink>
                   </NavigationMenuLink>
                 </li>

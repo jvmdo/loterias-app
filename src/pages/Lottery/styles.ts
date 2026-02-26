@@ -1,6 +1,7 @@
 import { styled } from '../../styles/stitches.config'
-import { LotteryName } from '../../constants/lottery-names'
+
 import { spinnerStyles } from '../../components/Spinner'
+import { LotteryName } from '../../types'
 
 export const LotteryContainer = styled('div', {
   minHeight: '100dvh',
@@ -140,6 +141,10 @@ export const Header = styled('header', {
       [LotteryName.Lotomania]: { backgroundColor: '$orange' },
       [LotteryName.Timemania]: { backgroundColor: '$green' },
       [LotteryName.DiaDeSorte]: { backgroundColor: '$khaki' },
+      [LotteryName.DuplaSena]: { backgroundColor: '$dustyRose' },
+      [LotteryName.Federal]: { backgroundColor: '$steelBlue' },
+      [LotteryName.MaisMilionaria]: { backgroundColor: '$paleAmber' },
+      [LotteryName.SuperSete]: { backgroundColor: '$strongCyan' },
     },
   },
 
@@ -189,6 +194,24 @@ export const Ball = styled('span', {
   width: '4.75rem',
 
   '@lg': { width: '7rem' },
+
+  variants: {
+    isFederal: {
+      true: {
+        aspectRatio: 'auto',
+        width: 'fit-content',
+        minWidth: '4.75rem',
+        padding: '1.25rem',
+        borderRadius: '1rem',
+        letterSpacing: '5px',
+
+        '@lg': {
+          minWidth: '7rem',
+          paddingInline: '2rem',
+        },
+      },
+    },
+  },
 })
 
 export const Footer = styled('footer', {

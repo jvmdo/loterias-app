@@ -1,5 +1,5 @@
-import { styled } from '../../styles/stitches.config'
 import * as NavigationMenu from '@radix-ui/react-navigation-menu'
+import { styled } from '../../styles/stitches.config'
 
 export const NavigationMenuRoot = styled(NavigationMenu.Root, {
   position: 'relative',
@@ -60,6 +60,8 @@ export const NavigationMenuContent = styled(NavigationMenu.Content, {
 
   padding: '1rem',
   width: 'calc(12.5625rem)',
+  maxHeight: '38svh',
+  overflow: 'scroll',
 })
 
 export const NavigationList = styled('ul', {

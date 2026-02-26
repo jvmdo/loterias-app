@@ -40,6 +40,10 @@ export const { styled, globalCss, keyframes, config } = createStitches({
       orange: '#FFAB64',
       green: '#5AAD7D',
       khaki: '#BFAF83',
+      dustyRose: '#A86F6F',
+      steelBlue: '#84A4BF',
+      paleAmber: '#DDD764',
+      strongCyan: '#5EC1C5',
     },
 
     shadows: {

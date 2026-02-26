@@ -1,7 +1,7 @@
 import { useLoaderData, useNavigation } from 'react-router-dom'
-import { Ball, Footer, Header, Main, LotteryContainer } from './styles'
-import { LotteryData } from '../../types'
 import { LotteryNavigator } from '../../components/LotteryNavigator'
+import { LotteryData, LotteryName } from '../../types'
+import { Ball, Footer, Header, LotteryContainer, Main } from './styles'
 
 export function Lottery() {
   const data = useLoaderData() as LotteryData
@@ -27,9 +27,9 @@ export function Lottery() {
       </Header>
       <Main>
         <ol>
-          {numbers.map((number) => (
-            <li key={number}>
-              <Ball>{number}</Ball>
+          {numbers.map(({ id, ten }) => (
+            <li key={id}>
+              <Ball isFederal={lottery === LotteryName.Federal}>{ten}</Ball>
             </li>
           ))}
         </ol>
